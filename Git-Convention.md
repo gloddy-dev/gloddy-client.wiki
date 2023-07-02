@@ -178,8 +178,13 @@ Issue 사용 예시
 | prefix | 설명 |
 | --- | --- |
 | ✨ Component | 컴포넌트를 구현한 경우 |
-| | |
-| | |
+| 📜 Docs | 문서를 수정한 경우 |
+| 🐛 Fix | 버그를 고친 경우  |
+| :sos: Help wanted | 팀원의 도움이 필요한 경우 |
+| :lady_beetle: Bug | 버그가 발생한 경우 |
+| :page_facing_up: Page | 페이지 컴포넌트를 구현한 경우 |
+| 🔧 Setting | 세팅을 진행한 경우 |
+
 
 # Branch strategy
 
@@ -189,7 +194,7 @@ Issue 사용 예시
 
 - `develop` : 개발용 브랜치
 - 기본적으로 commit prefix 에 따라 기능을 나누고 이에 따른 기능 branch를 만들어 사용한다.
-    - 예시 : `feature/{issue-number}` : 기능 구현 branch, `fix/{issue-number}` : 버그 수정 branch
+    - 예시 : `feature/{구현할 기능}` : 기능 구현 branch, `fix/{수정할 버그}` : 버그 수정 branch
 - 기능 브랜치를 `develop` 브랜치로 머지할 때는 `squash and merge` 를 사용한다.
 - 개발이 완료되고, `develop` 브랜치를 `main` 브랜치로 머지할 때는 `rebase and merge` 를 사용한다.
 - 참고 자료 : [GitHub의 Merge, Squash and Merge, Rebase and Merge 정확히 이해하기](https://meetup.nhncloud.com/posts/122)
