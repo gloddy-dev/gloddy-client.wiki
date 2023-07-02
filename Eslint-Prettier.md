@@ -1,5 +1,5 @@
 # `.eslintrc.js`
-```json
+```js
 module.exports = {
   // `extends`를 생략해도 이 파일이 있는 위치까지만 부모 eslintrc를 찾도록 제한함
 
