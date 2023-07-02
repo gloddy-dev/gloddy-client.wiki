@@ -75,18 +75,9 @@
 <li>개발이 완료되고, <code>develop</code> 브랜치를 <code>main</code> 브랜치로 머지할 때는 <code>rebase and merge</code> 를 사용한다.</li>
 <li>참고 자료 : <a href="https://meetup.nhncloud.com/posts/122">GitHub의 Merge, Squash and Merge, Rebase and Merge 정확히 이해하기</a></li>
 </ul>
-# Issue
-
-- Issue 명은 다음과 같이 사용한다.
-    - `[feat] - Issue 명`
-    - `[fix] - Issue 명`
-
-![이슈 사용 예시](https://user-images.githubusercontent.com/87177577/230407878-9a1fa3e7-b3d1-425e-ba04-5390ad452ebd.png)
-Issue 사용 예시
 
 # Pull Request
 
-![image](https://user-images.githubusercontent.com/87177577/230408110-712ed7ba-17a3-4a80-ae93-b6fb1721265a.png)
 - 각 기능 브랜치에 대한 PR의 제목은 
 `깃모지 prefix : 브랜치를 총괄하는 내용` 으로 한다.
     - 예시 : **`📝 docs: PR 템플릿 가이드 라인 추가`**
