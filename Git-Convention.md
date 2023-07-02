@@ -76,17 +76,6 @@
 <li>참고 자료 : <a href="https://meetup.nhncloud.com/posts/122">GitHub의 Merge, Squash and Merge, Rebase and Merge 정확히 이해하기</a></li>
 </ul>
 
-# Pull Request
-
-- 각 기능 브랜치에 대한 PR의 제목은 
-`깃모지 prefix : 브랜치를 총괄하는 내용` 으로 한다.
-    - 예시 : **`📝 docs: PR 템플릿 가이드 라인 추가`**
-
-- **PR 체크 리스트**
-    - [ ]  Reviewer 지정
-    - [ ]  Assignees 지정
-    - [ ]  Label 붙이기
-    - [ ]  Projects 지정
 
 ## Code Review
 
