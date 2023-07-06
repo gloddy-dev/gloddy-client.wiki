@@ -108,7 +108,7 @@
     - Commit 메시지에 문장형을 사용하지 않는다.
     - Commit 메시지에 마침표를 사용하지 않는다.
 - `husky` 를 이용한 pre-commit 을 사용한다.
-- `main` 과 `default` 브랜치에 `force-push` 를 금지한다. (레포 설정)
+- `main` 과 `develop` 브랜치에 `force-push` 를 금지한다. (레포 설정)
 
 ## Commit Message
 
