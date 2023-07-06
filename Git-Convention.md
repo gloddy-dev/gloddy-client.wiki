@@ -61,20 +61,17 @@
 <p>작성자는 P5에 대해 아무런 의견을 달지 않고 무시해도 괜찮습니다.</p>
 </blockquote>
 
-<h1>Branch strategy</h1>
-<p>우리는 git flow 및 github flow와 같은 정형화 된 방식을 채택하지 않았다. 해당 전략은 우리가 개발하는 프로젝트의 규모에 비해 복잡성이 큰 편이기 때문에 짧은 개발시간 안에, 많은 기능을 구현하기 위하여 브랜치 전략의 최대한 간결하게 사용하기로 합의하였다.</p>
-<p>따라서 아래의 최소한의 브랜치 전략을 채택하였다.</p>
-<ul>
-<li><code>develop</code> : 개발용 브랜치</li>
-<li>기본적으로 commit prefix 에 따라 기능을 나누고 이에 따른 기능 branch를 만들어 사용한다.
-<ul>
-<li>예시 : <code>feature/{issue-number}</code> : 기능 구현 branch, <code>fix/{issue-number}</code> : 버그 수정 branch</li>
-</ul>
-</li>
-<li>기능 브랜치를 <code>develop</code> 브랜치로 머지할 때는 <code>squash and merge</code> 를 사용한다.</li>
-<li>개발이 완료되고, <code>develop</code> 브랜치를 <code>main</code> 브랜치로 머지할 때는 <code>rebase and merge</code> 를 사용한다.</li>
-<li>참고 자료 : <a href="https://meetup.nhncloud.com/posts/122">GitHub의 Merge, Squash and Merge, Rebase and Merge 정확히 이해하기</a></li>
-</ul>
+# Branch strategy
+
+
+ 따라서 아래의 최소한의 브랜치 전략을 채택하였다.
+
+- `develop` : 개발용 브랜치
+- 기본적으로 commit prefix 에 따라 기능을 나누고 이에 따른 기능 branch를 만들어 사용한다.
+    - 예시 : `feature/{구현할 기능}` : 기능 구현 branch, `fix/{수정할 버그}` : 버그 수정 branch
+- 기능 브랜치를 `develop` 브랜치로 머지할 때는 `squash and merge` 를 사용한다.
+- 개발이 완료되고, `develop` 브랜치를 `main` 브랜치로 머지할 때는 `rebase and merge` 를 사용한다.
+- 참고 자료 : [GitHub의 Merge, Squash and Merge, Rebase and Merge 정확히 이해하기](https://meetup.nhncloud.com/posts/122)
 
 
 ## Code Review
@@ -130,16 +127,3 @@
 | :page_facing_up: Page | 페이지 컴포넌트를 구현한 경우 |
 | 🔧 Setting | 세팅을 진행한 경우 |
 
-
-# Branch strategy
-
- 우리는 git flow 및 github flow와 같은 정형화 된 방식을 채택하지 않았다. 해당 전략은 우리가 개발하는 프로젝트의 규모에 비해 복잡성이 큰 편이기 때문에 짧은 개발시간 안에, 많은 기능을 구현하기 위하여 브랜치 전략의 최대한 간결하게 사용하기로 합의하였다.
-
- 따라서 아래의 최소한의 브랜치 전략을 채택하였다.
-
-- `develop` : 개발용 브랜치
-- 기본적으로 commit prefix 에 따라 기능을 나누고 이에 따른 기능 branch를 만들어 사용한다.
-    - 예시 : `feature/{구현할 기능}` : 기능 구현 branch, `fix/{수정할 버그}` : 버그 수정 branch
-- 기능 브랜치를 `develop` 브랜치로 머지할 때는 `squash and merge` 를 사용한다.
-- 개발이 완료되고, `develop` 브랜치를 `main` 브랜치로 머지할 때는 `rebase and merge` 를 사용한다.
-- 참고 자료 : [GitHub의 Merge, Squash and Merge, Rebase and Merge 정확히 이해하기](https://meetup.nhncloud.com/posts/122)
