@@ -33,16 +33,15 @@
           totalPage: number;
         }
         ```
-        
-- props로 받는 className string은 `styleClass`로 통일한다.
-    - className 여러 개 사용하는 컴포넌트는 `컴포넌트 + style`로 통일한다.
 
-## 함수명
+
+## 함수
 
 - 함수명은 기본적으로 `camelCase`를 사용한다.
 - 가능한 **동사 + 명사의 형태**를 사용한다.
 - 함수명을 축약하지 않는다.
 - 함수형 컴포넌트의 경우 첫 글자를 대문자로 시작한다.
+- 함수형 컴포넌트의 경우 `export default function PascalFunction`과 같은 식으로 선언한다.
 
 ### 이벤트 핸들러
 
