@@ -63,9 +63,6 @@
 
 # Branch strategy
 
-
- 따라서 아래의 최소한의 브랜치 전략을 채택하였다.
-
 - `develop` : 개발용 브랜치
 - 기본적으로 commit prefix 에 따라 기능을 나누고 이에 따른 기능 branch를 만들어 사용한다.
     - 예시 : `feature/{구현할 기능}` : 기능 구현 branch, `fix/{수정할 버그}` : 버그 수정 branch
