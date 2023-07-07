@@ -3,7 +3,7 @@
 - 변수명은 기본적으로 `camelCase`를 사용한다.
 - boolean 형을 갖는 변수는 앞에 `is`를 붙인다.
 - css는 기본적으로 `kebab-case`를 사용한다.
-- 타입 이름은 type은 `~Types`로 한다.
+- 타입 이름은 type은 `~Type`로 한다.
 - 인터페이스 이름은 props type은 `~Props`로 한다.
     - API : 응답 `~Response`, `~Request`
     - **예시 코드**
