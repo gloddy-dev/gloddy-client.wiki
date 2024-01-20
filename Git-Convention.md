@@ -69,6 +69,7 @@
 - 기능 브랜치를 `develop` 브랜치로 머지할 때는 `squash and merge` 를 사용한다.
 - 개발이 완료되고, `develop` 브랜치를 `main` 브랜치로 머지할 때는 `rebase and merge` 를 사용한다.
 - 참고 자료 : [GitHub의 Merge, Squash and Merge, Rebase and Merge 정확히 이해하기](https://meetup.nhncloud.com/posts/122)
+- develop -> main으로 머지할 때, develop에서 `release/버전`으로 branch를 분기하고, Pull Request를 올려 main으로 머지 합니다. 
 
 
 ## Code Review
