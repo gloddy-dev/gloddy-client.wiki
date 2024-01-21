@@ -70,6 +70,7 @@
 - 개발이 완료되고, `develop` 브랜치를 `main` 브랜치로 머지할 때는 `rebase and merge` 를 사용한다.
 - 참고 자료 : [GitHub의 Merge, Squash and Merge, Rebase and Merge 정확히 이해하기](https://meetup.nhncloud.com/posts/122)
 - develop -> main으로 머지할 때, develop에서 `release/버전`으로 branch를 분기하고, Pull Request를 올려 main으로 머지 합니다. 
+- 상세한 release -> master 머지 방법 : [Gloddy 배포 방법](https://www.notion.so/guesung/Gloddy-a25387d9b92a4ed8adb65b56199a1aa8) 참고
 
 
 ## Code Review
