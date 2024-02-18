@@ -1,128 +1,78 @@
-<h1>Issue</h1>
-<ul>
-<li>Issue 명은 다음과 같이 사용한다.
-<ul>
-<li><code>[fix] - Issue 명</code></li>
-<li><code>[setting] - Issue 명</code></li>
-<li><code>[page] - Issue 명</code></li>
-<li><code>[component] - Issue 명</code></li>
-<li><code>[docs] - Issue 명</code></li>
-</ul>
-</li>
-</ul>
+## 1. GitHub Flow 전략
 
-- Issue 사용 예시
-![Issue 사용 예시](https://github.com/gloddy-dev/gloddy-client/assets/62178788/9ce72f9a-936b-4c3b-acf4-d82ac17c6a03)
-
-<h1>Pull Request</h1>
-
-![image](https://github.com/gloddy-dev/gloddy-client/assets/62178788/f47f7748-fba2-4a00-a494-82c1507d5bc3)
+GitHub Flow는 소프트웨어 개발 프로세스를 간단하고 명확하게 유지하는 데 도움을 줍니다. 이 전략의 핵심은 기능 개발, 버그 수정, 또는 실험적 시도를 위한 브랜치를 `master` 브랜치로부터 분기하여 사용하고, 완료되면 다시 `master`에 병합하는 것입니다.
 
 
-<ul>
-<li>
-<p>각 기능 브랜치에 대한 PR의 제목은
-<code>깃모지 prefix : 브랜치를 총괄하는 내용</code> 으로 한다.</p>
-<ul>
-<li>예시 : <strong><code>📄 page : 회원가입 - 학교 이메일 인증 화면(step2)</code></strong></li>
-</ul>
-</li>
-<li>
-<p><strong>PR 체크 리스트</strong></p>
-<ul>
-<li>[ ]  Reviewer 지정</li>
-<li>[ ]  Assignees 지정</li>
-<li>[ ]  Label 붙이기</li>
-<li>[ ]  Projects 지정</li>
-</ul>
-</li>
-</ul>
-<h2>Code Review</h2>
-<ul>
-<li>리뷰어의 Approve 가 1개 이상일 때, 브랜치를 머지할 수 있다.</li>
-<li>코드 리뷰는 <code>필수적으로 참여</code>하되, 만약 리뷰 없이 이틀 경과 시에는 머지한다.</li>
-<li><strong>코드 리뷰의 우선 순위에 따라 라벨을 사용한다.</strong>
-<ul>
-<li><strong>ex) <code>우선순위: 급함</code> , <code>우선순위 : 보통</code>, <code>우선순위 : 낮음</code></strong></li>
-</ul>
-</li>
-<li>소통을 위하여 코드 리뷰에 다음과 같은 접두사를 사용한다. (참고자료 - <a href="https://blog.banksalad.com/tech/banksalad-code-review-culture/">코드 리뷰 in 뱅크샐러드 개발 문화</a>)</li>
-</ul>
-<blockquote>
-<p>P1: 꼭 반영해주세요 (Request changes)</p>
-<p>리뷰어는 PR의 내용이 서비스에 중대한 오류를 발생할 수 있는 가능성을 잠재하고 있는 등 중대한 코드 수정이 반드시 필요하다고 판단되는 경우, P1 태그를 통해 리뷰 요청자에게 수정을 요청합니다. 리뷰 요청자는 p1 태그에 대해 리뷰어의 요청을 반영하거나, 반영할 수 없는 합리적인 의견을 통해 리뷰어를 설득할 수 있어야 합니다.</p>
-<p><strong>P2: 적극적으로 고려해주세요 (Request changes)</strong></p>
-<p>작성자는 P2에 대해 수용하거나 만약 수용할 수 없는 상황이라면 적합한 의견을 들어 토론할 것을 권장합니다.</p>
-<p><strong>P3: 웬만하면 반영해 주세요 (Comment)</strong></p>
-<p>작성자는 P3에 대해 수용하거나 만약 수용할 수 없는 상황이라면 반영할 수 없는 이유를 들어 설명하거나 다음에 반영할 계획을 명시적으로(JIRA 티켓 등으로) 표현할 것을 권장합니다. Request changes 가 아닌 Comment 와 함께 사용됩니다.</p>
-<p><strong>P4: 반영해도 좋고 넘어가도 좋습니다 (Approve)</strong></p>
-<p>작성자는 P4에 대해서는 아무런 의견을 달지 않고 무시해도 괜찮습니다. 해당 의견을 반영하는 게 좋을지 고민해 보는 정도면 충분합니다.</p>
-<p><strong>P5: 그냥 사소한 의견입니다 (Approve)</strong></p>
-<p>작성자는 P5에 대해 아무런 의견을 달지 않고 무시해도 괜찮습니다.</p>
-</blockquote>
+### 기본 원칙
 
-# Branch strategy
+1. `master` 브랜치는 항상 배포 가능한 상태를 유지합니다.
+2. 새로운 기능, 버그 수정, 실험적 변경 사항 등은 항상 `develop` 브랜치로부터 분기된 별도의 브랜치에서 작업합니다.
+3. 작업을 완료하고 배포 준비가 되면, Pull Request(PR)를 통해 `develop` 브랜치로 병합 요청을 합니다.
+4. 만약 `master`에 다른 변경 사항이 생겼을 경우, `rebase`를 통해 최신 상태로 유지합니다.
+5. `develop`로 병합할 때는 `Squash and Merge`를 사용합니다.
+6. `master`로 병합할 때는 `Rebase and Merge`를 사용합니다.
 
-- `develop` : 개발용 브랜치
-- 기본적으로 commit prefix 에 따라 기능을 나누고 이에 따른 기능 branch를 만들어 사용한다.
-    - 예시 : `feature/{구현할 기능}` : 기능 구현 branch, `fix/{수정할 버그}` : 버그 수정 branch
-- 기능 브랜치를 `develop` 브랜치로 머지할 때는 `squash and merge` 를 사용한다.
-- 개발이 완료되고, `develop` 브랜치를 `main` 브랜치로 머지할 때는 `rebase and merge` 를 사용한다.
-- 참고 자료 : [GitHub의 Merge, Squash and Merge, Rebase and Merge 정확히 이해하기](https://meetup.nhncloud.com/posts/122)
-- develop -> main으로 머지할 때, develop에서 `release/버전`으로 branch를 분기하고, Pull Request를 올려 main으로 머지 합니다. 
-- 상세한 release -> master 머지 방법 : [Gloddy 배포 방법](https://www.notion.so/guesung/Gloddy-a25387d9b92a4ed8adb65b56199a1aa8) 참고
+### 작업 흐름
 
+1. **브랜치 생성**: `develop` 브랜치에서 `feature/`, `fix/` 등의 접두사를 사용하여 브랜치를 생성합니다. 예: `feature/new-login`
+2. **개발 및 커밋**: 작업 브랜치에서 변경 사항을 개발하고 커밋합니다.
+3. **Pull Request 생성**: 작업이 완료되면, 작업 브랜치에서 `develop` 브랜치로 PR을 생성합니다.
+4. **코드 리뷰 및 테스트**: 동료의 코드 리뷰와 자동 테스트를 거칩니다.
+5. **병합 및 배포**: 모든 검토와 테스트를 통과하면, `master` 브랜치에 병합하고 배포합니다.
 
-## Code Review
+## 2. Commmit Convention
 
-- 리뷰어의 Approve 가 1개 이상일 때, 브랜치를 머지할 수 있다.
-- 코드 리뷰는 `필수적으로 참여`하되, 만약 리뷰 없이 이틀 경과 시에는 머지한다.
-- **코드 리뷰의 우선 순위에 따라 라벨을 사용한다.**
-    - **ex) `우선순위: 급함` , `우선순위 : 보통`, `우선순위 : 낮음`**
-- 소통을 위하여 코드 리뷰에 다음과 같은 접두사를 사용한다. (참고자료 - [[코드 리뷰 in 뱅크샐러드 개발 문화](https://blog.banksalad.com/tech/banksalad-code-review-culture/)](https://blog.banksalad.com/tech/banksalad-code-review-culture/))
+좋은 커밋 메시지는 변경 사항을 이해하는 데 큰 도움이 됩니다. 다음은 커밋 메시지 작성 가이드라인입니다.
 
-> P1: 꼭 반영해주세요 (Request changes)
-> 
-> 
-> 리뷰어는 PR의 내용이 서비스에 중대한 오류를 발생할 수 있는 가능성을 잠재하고 있는 등 중대한 코드 수정이 반드시 필요하다고 판단되는 경우, P1 태그를 통해 리뷰 요청자에게 수정을 요청합니다. 리뷰 요청자는 p1 태그에 대해 리뷰어의 요청을 반영하거나, 반영할 수 없는 합리적인 의견을 통해 리뷰어를 설득할 수 있어야 합니다.
-> 
-> **P2: 적극적으로 고려해주세요 (Request changes)**
-> 
-> 작성자는 P2에 대해 수용하거나 만약 수용할 수 없는 상황이라면 적합한 의견을 들어 토론할 것을 권장합니다.
-> 
-> **P3: 웬만하면 반영해 주세요 (Comment)**
-> 
-> 작성자는 P3에 대해 수용하거나 만약 수용할 수 없는 상황이라면 반영할 수 없는 이유를 들어 설명하거나 다음에 반영할 계획을 명시적으로(JIRA 티켓 등으로) 표현할 것을 권장합니다. Request changes 가 아닌 Comment 와 함께 사용됩니다.
-> 
-> **P4: 반영해도 좋고 넘어가도 좋습니다 (Approve)**
-> 
-> 작성자는 P4에 대해서는 아무런 의견을 달지 않고 무시해도 괜찮습니다. 해당 의견을 반영하는 게 좋을지 고민해 보는 정도면 충분합니다.
-> 
-> **P5: 그냥 사소한 의견입니다 (Approve)**
-> 
-> 작성자는 P5에 대해 아무런 의견을 달지 않고 무시해도 괜찮습니다.
-> 
+### 구조
 
-# Commit
+커밋 메시지는 크게 제목, body(선택 사항), 그리고 footer(선택 사항)으로 구성됩니다.
+
+```
+<type>: <subject>
+
+<body>
+
+<footer>
+```
+
+### 규칙
+
+1. **제목**:
+   - 50자를 넘지 않도록 합니다.
+   - `master`에서 분기한 브랜치에서 작업한 경우, 커밋 제목은 명령어로 작성합니다. 
+     - 예 : `feat : 새로운 기능을 추가한다`
+     - type은 `feat`, `fix`, `refactor`, `style`, `docs`, `test`, `chore` 등으로 작성한다.
+   - `master`에 병합할 때 `Squash and Merge`로 생성되는 커밋은 명령어가 아닌 키워드 위주로 작성한다.
+     - 예 : `Feature : 새로운 기능을 추가한다`
+     - type은 `Feature`, `Fix`, `Refactor`, `Style`, `Docs`, `Test`, `Chore` 등으로 작성한다.
+2. **body**:
+   - 선택 사항이지만, 변경 사항을 자세히 설명할 필요가 있을 때 사용합니다.
+   - 어떻게보다는 무엇을, 왜 변경했는지 설명합니다.
+   - 한 줄에 72자를 넘지 않도록 합니다.
+3. **footer**:
+   - 이슈 트래커 ID 또는 Pull Request 번호와 같은 추가 정보를 제공합니다.
+
+### 예시
+
+1. `master`에서 분기한 브랜치에서 작업한 경우
+    ```
+    feat : 새로운 기능을 추가한다
+
+    새로운 기능을 추가한다. 이 기능은 사용자가 로그인한 후에 새로운 페이지로 이동할 수 있게 해준다.
+
+    Resolves #123
+    ```
+2. `master`에 병합할 때 `Squash and Merge`로 생성되는 커밋
+    ```
+    Feature : 새로운 기능 추가
+
+    // 분기한 브랜치에서 작업한 commit message 내용
+    ```
+
 
 - Commit 은 **가급적이면 기능 당 하나의 커밋**을 사용한다.
 - Commit 메시지는 **반드시 한글로 작성**하며, 너무 길어지지 않도록 **최대한 간결하게 작성**한다.
-    - Commit 메시지에 문장형을 사용하지 않는다.
     - Commit 메시지에 마침표를 사용하지 않는다.
 - `husky` 를 이용한 pre-commit 을 사용한다.
-- `main` 과 `develop` 브랜치에 `force-push` 를 금지한다. (레포 설정)
-
-## Commit Message
-
-### commit prefix-convention
-
-| prefix | 설명 |
-| --- | --- |
-| ✨ Component | 컴포넌트를 구현한 경우 |
-| 📜 Docs | 문서를 수정한 경우 |
-| 🐛 Fix | 버그를 고친 경우  |
-| :sos: Help wanted | 팀원의 도움이 필요한 경우 |
-| :lady_beetle: Bug | 버그가 발생한 경우 |
-| :page_facing_up: Page | 페이지 컴포넌트를 구현한 경우 |
-| 🔧 Setting | 세팅을 진행한 경우 |
-
+- `master` 과 `develop` 브랜치에 `force-push` 를 금지한다. (레포 설정)
