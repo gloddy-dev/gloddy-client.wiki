@@ -1,5 +1,4 @@
 # [Home](https://github.com/gloddy-dev/gloddy-client/wiki)
-- [💫 배포 URL]()
 
 ## Project
 
